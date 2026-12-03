@@ -29,19 +29,24 @@ def add_recipe(recipe_data:Recipe):
                 serving_size = recipe_data.serving_size)
 
         for ingredient in recipe_data.recipe_ingredients:
-
+            
             if ingredient.ingredient_name != '':
+                select_statement = select(ingredient_schema).where(ingredient_schema.name == ingredient.ingredient_name)
+                curr_ingredient = session.exec(select_statement).first()
 
-                logger.info('{}',ingredient.ingredient_name)
-        
-                curr_ingredient = ingredient_schema(
-                    name=ingredient.ingredient_name,
-                )
+                if curr_ingredient == None:
+                    #logger.info('{}',ingredient.ingredient_name)
+            
+                    curr_ingredient = ingredient_schema(
+                        name=ingredient.ingredient_name,
+                    )
 
                 recipe_ingredient = RecipeIngredient_schema(
                     ingredient = curr_ingredient,
                     quantity=ingredient.quantity,
-                    unit = ingredient.unit)
+                    unit = ingredient.unit,
+                    description = ingredient.description)
+                
                 new_recipe.recipe_ingredients.append(recipe_ingredient)
 
         session.add(new_recipe)

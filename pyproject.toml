@@ -1,3 +1,6 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
 [project]
 name = "household-meal-planner"
 version = "0.1.0"
@@ -6,11 +9,18 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
+    "dotenv>=0.9.9",
     "fastapi[standard]>=0.162.0",
+    "google-genai>=3.6.1",
     "loguru>=0.8.0",
+    "mistralai>=3.9.0",
+    "openai>=3.60.0",
     "psycopg2>=2.9.13",
     "sqlalchemy>=2.1.8",
     "sqlmodel>=0.0.50",
     "streamlit>=1.67.0",
     "streamlit-pydantic>=0.6.0",
+    "unstructured[all-docs]>=0.27.38",
 ]
+[tool.setuptools.packages.find]
+include = ["backend*", "frontend*", "utils*"]

@@ -47,8 +47,9 @@ class IngredientName(BaseModel):
 class Ingredients(BaseModel):
     ingredient_id: int | None=Field(default=None, description='Id Primary key')
     ingredient_name:str
-    quantity:float
-    unit:str
+    quantity:float | None
+    unit:str | None
+    description:str | None
 
 class Recipe(BaseModel):
     recipe_id:int | None =Field(default=None, description='Id Primary key')

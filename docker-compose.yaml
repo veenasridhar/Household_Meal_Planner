@@ -1,0 +1,39 @@
+version: "1"
+services:
+  meal-planner-db:
+    image: postgres:19.0
+    container_name: meal-planner-db
+    ports: 
+      - "5432:5432"
+    environment:                                            # TODO: Change it to environment injection especially password
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: meal-planner
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d meal-planner"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    
+  meal-planner-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: meal-planner:0.0
+    container_name: meal-planner-backend
+    ports: 
+      - "8080:8080"
+    environment:
+      POSTGRES_DB: meal-planner
+      POSTGRES_PASSWORD: admin
+    depends_on:
+      meal-planner-db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+
+

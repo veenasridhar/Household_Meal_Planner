@@ -16,5 +16,5 @@ def get_ingredients_list():
 def save_recipe(recipe_data:models.Recipe):
     logger.info('From API Client Recipe Data:{}',recipe_data)
     '''POST endpoint to add the recipe model and ingredients model.'''
-    response = requests.post(f'{base_url}/add_recipe',json= recipe_data)
+    response = requests.post(f'{base_url}/add_recipe',json = recipe_data.model_dump())
     return response

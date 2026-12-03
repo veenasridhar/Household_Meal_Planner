@@ -12,7 +12,7 @@ class Base(DeclarativeBase):
     pass
 
 class user_schema(Base):
-    __tablename__ = 'user'
+    __tablename__ = 'users'
     id:Mapped[int] = mapped_column(primary_key=True)
     name:Mapped[str] = mapped_column(String(30))
     dietary_restrictions:Mapped[str] = mapped_column(String(60))
@@ -31,6 +31,7 @@ class RecipeIngredient_schema(Base):
     ingredient_id:Mapped[int] = mapped_column(ForeignKey('ingredient.id'))
     quantity:Mapped[Optional[float]]
     unit:Mapped[Optional[str]]
+    description: Mapped[Optional[str]]
     recipe: Mapped['Recipe_schema'] = relationship(
         back_populates='recipe_ingredients' # backpopulates contains the column name from recipe_schema which it is related to
     )
